@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavya Beauty Hub — Makeup Artistry by Poonam Narkhede | Malkapur</title>
+<meta name="description" content="Kavya Beauty Hub by Poonam Narkhede — Professional bridal makeup, party makeup, and beauty services in Malkapur, Dist. Buldhana, Maharashtra.">
+<meta name="keywords" content="Kavya Beauty Hub, makeup artist Malkapur, bridal makeup Buldhana, Poonam Narkhede, beauty parlour Malkapur">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Italiana&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --rose: #c97b8a;
+  --rose-deep: #a0526a;
+  --mauve: #6b3a4e;
+  --plum: #3d1f2e;
+  --cream: #faf3ec;
+  --blush: #f5e2dc;
+  --gold: #b08d57;
+  --gold-light: #d4b896;
+  --ink: #2a1820;
+  --soft: #faf5f1;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--soft);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ============ NAVIGATION ============ */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 20px 5%;
+  background: rgba(250, 245, 241, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(176, 141, 87, 0.15);
+  transition: all 0.4s ease;
+}
+
+nav.scrolled {
+  padding: 15px 5%;
+  background: rgba(250, 245, 241, 0.95);
+}
+
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Italiana', serif;
+  font-size: 28px;
+  letter-spacing: 4px;
+  color: var(--mauve);
+  text-decoration: none;
+  position: relative;
+}
+
+.logo span {
+  display: block;
+  font-family: 'Jost', sans-serif;
+  font-size: 9px;
+  letter-spacing: 6px;
+  color: var(--gold);
+  margin-top: 2px;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 40px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 400;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--rose);
+  transition: width 0.4s ease;
+}
+
+.nav-links a:hover { color: var(--rose); }
+.nav-links a:hover::after { width: 100%; }
+
+.cta-nav {
+  background: var(--mauve);
+  color: var(--cream) !important;
+  padding: 10px 22px;
+  border-radius: 0;
+  letter-spacing: 2px !important;
+  transition: all 0.3s;
+}
+
+.cta-nav:hover {
+  background: var(--plum);
+  color: var(--cream) !important;
+}
+
+.cta-nav::after { display: none; }
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 24px;
+  color: var(--mauve);
+}
+
+/* ============ HERO ============ */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 120px 5% 60px;
+  background:
+    radial-gradient(ellipse at top right, rgba(201, 123, 138, 0.12), transparent 50%),
+    radial-gradient(ellipse at bottom left, rgba(176, 141, 87, 0.08), transparent 50%),
+    var(--soft);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  right: -5%;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 123, 138, 0.15), transparent 70%);
+  filter: blur(60px);
+  z-index: 0;
+}
+
+.hero-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 30px;
+  font-weight: 500;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.2s forwards;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 0.95;
+  font-weight: 400;
+  color: var(--plum);
+  margin-bottom: 30px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.4s forwards;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--rose);
+  font-weight: 300;
+}
+
+.hero h1 .accent {
+  display: block;
+  font-family: 'Italiana', serif;
+  font-size: 0.55em;
+  letter-spacing: 8px;
+  color: var(--mauve);
+  margin-top: 10px;
+  text-transform: uppercase;
+}
+
+.hero-tagline {
+  font-size: 17px;
+  color: var(--mauve);
+  max-width: 480px;
+  margin-bottom: 40px;
+  line-height: 1.7;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.6s forwards;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.8s forwards;
+}
+
+.btn {
+  padding: 16px 32px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: inherit;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background: var(--mauve);
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--plum);
+  transition: left 0.4s ease;
+  z-index: 0;
+}
+
+.btn-primary span { position: relative; z-index: 1; }
+.btn-primary:hover::before { left: 0; }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--mauve);
+  border: 1px solid var(--mauve);
+}
+
+.btn-secondary:hover {
+  background: var(--mauve);
+  color: var(--cream);
+}
+
+.hero-visual {
+  position: relative;
+  height: 600px;
+  opacity: 0;
+  animation: fadeIn 1.2s ease 0.6s forwards;
+}
+
+.hero-card {
+  position: absolute;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(61, 31, 46, 0.25);
+}
+
+.hero-card-1 {
+  width: 65%;
+  height: 80%;
+  top: 0;
+  right: 0;
+  background: linear-gradient(135deg, var(--rose) 0%, var(--mauve) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.hero-card-1::after {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(250, 243, 236, 0.3);
+}
+
+.hero-card-1 .glyph {
+  font-family: 'Italiana', serif;
+  font-size: 200px;
+  color: rgba(250, 243, 236, 0.9);
+  line-height: 1;
+}
+
+.hero-card-2 {
+  width: 50%;
+  height: 60%;
+  bottom: 0;
+  left: 0;
+  background: var(--blush);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-card-2 .quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 24px;
+  color: var(--plum);
+  line-height: 1.4;
+}
+
+.hero-card-2 .quote-attr {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero-stats {
+  position: absolute;
+  bottom: -30px;
+  right: -20px;
+  background: var(--cream);
+  padding: 25px 30px;
+  box-shadow: 0 20px 50px rgba(61, 31, 46, 0.15);
+  border-left: 3px solid var(--gold);
+}
+
+.hero-stats .number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px;
+  color: var(--mauve);
+  line-height: 1;
+}
+
+.hero-stats .label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 6px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ============ SECTION COMMON ============ */
+section {
+  padding: 120px 5%;
+  position: relative;
+}
+
+.section-header {
+  max-width: 1400px;
+  margin: 0 auto 80px;
+  text-align: center;
+}
+
+.section-eyebrow {
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.1;
+  color: var(--plum);
+  font-weight: 400;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--rose);
+}
+
+.section-subtitle {
+  margin-top: 20px;
+  color: var(--mauve);
+  font-size: 16px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ============ ABOUT ============ */
+.about {
+  background: var(--cream);
+  position: relative;
+}
+
+.about::before {
+  content: '✦';
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  font-size: 20px;
+}
+
+.about-grid {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-image {
+  position: relative;
+  height: 600px;
+}
+
+.about-image-main {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--blush) 0%, var(--rose) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.about-image-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,255,255,0.3), transparent 40%),
+    radial-gradient(circle at 70% 80%, rgba(107, 58, 78, 0.3), transparent 50%);
+}
+
+.about-monogram {
+  font-family: 'Italiana', serif;
+  font-size: 180px;
+  color: var(--plum);
+  opacity: 0.85;
+  position: relative;
+  z-index: 2;
+}
+
+.about-image-accent {
+  position: absolute;
+  bottom: -30px;
+  right: 0;
+  width: 50%;
+  height: 50%;
+  background: var(--mauve);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: var(--cream);
+  text-align: center;
+  padding: 20px;
+}
+
+.about-image-accent .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 80px;
+  line-height: 1;
+}
+
+.about-image-accent .text {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 10px;
+  color: var(--gold-light);
+}
+
+.about-content .section-eyebrow { text-align: left; }
+
+.about-content h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1.1;
+  color: var(--plum);
+  font-weight: 400;
+  margin-bottom: 30px;
+}
+
+.about-content h2 em {
+  font-style: italic;
+  color: var(--rose);
+}
+
+.about-content p {
+  color: var(--ink);
+  margin-bottom: 20px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.signature {
+  margin-top: 40px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 28px;
+  color: var(--mauve);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.signature::before {
+  content: '';
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* ============ SERVICES ============ */
+.services {
+  background: var(--soft);
+}
+
+.services-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.service-card {
+  background: var(--cream);
+  padding: 50px 40px;
+  position: relative;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(176, 141, 87, 0.15);
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(61, 31, 46, 0.12);
+}
+
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-number {
+  font-family: 'Italiana', serif;
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-bottom: 30px;
+}
+
+.service-icon {
+  font-family: 'Italiana', serif;
+  font-size: 60px;
+  color: var(--rose);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.service-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  color: var(--plum);
+  font-weight: 500;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.service-card p {
+  color: var(--mauve);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.service-features {
+  list-style: none;
+  margin-bottom: 30px;
+}
+
+.service-features li {
+  font-size: 13px;
+  color: var(--ink);
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(176, 141, 87, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.service-features li::before {
+  content: '✦';
+  color: var(--gold);
+  font-size: 10px;
+}
+
+.service-features li:last-child { border-bottom: none; }
+
+.service-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-top: 1px solid rgba(176, 141, 87, 0.2);
+  padding-top: 20px;
+}
+
+.service-price .label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.service-price .price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  color: var(--mauve);
+  font-weight: 500;
+}
+
+/* ============ GALLERY ============ */
+.gallery {
+  background: var(--plum);
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(201, 123, 138, 0.15), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(176, 141, 87, 0.1), transparent 40%);
+}
+
+.gallery .section-title { color: var(--cream); }
+.gallery .section-eyebrow { color: var(--gold-light); }
+.gallery .section-subtitle { color: rgba(250, 243, 236, 0.7); }
+
+.gallery-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 250px 250px;
+  gap: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover { transform: scale(0.98); }
+
+.gallery-item-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.5s ease;
+}
+
+.gallery-item-content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(61, 31, 46, 0.7));
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.gallery-item:hover .gallery-item-content::after { opacity: 1; }
+
+.gallery-item-content .glyph {
+  font-family: 'Italiana', serif;
+  font-size: 80px;
+  color: rgba(250, 243, 236, 0.9);
+  z-index: 2;
+}
+
+.gallery-label {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cream);
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+}
+
+.gallery-item:hover .gallery-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gallery-item-1 {
+  grid-column: span 2;
+  grid-row: span 2;
+  background: linear-gradient(135deg, var(--rose), var(--mauve));
+}
+
+.gallery-item-2 { background: linear-gradient(135deg, var(--mauve), var(--rose-deep)); }
+.gallery-item-3 { background: linear-gradient(135deg, var(--gold), var(--rose)); }
+.gallery-item-4 { background: linear-gradient(135deg, var(--rose-deep), var(--plum)); }
+.gallery-item-5 { background: linear-gradient(135deg, var(--blush), var(--rose)); }
+.gallery-item-5 .glyph { color: rgba(61, 31, 46, 0.8); }
+
+/* ============ TESTIMONIALS ============ */
+.testimonials {
+  background: var(--cream);
+  position: relative;
+}
+
+.testimonials::before {
+  content: '"';
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 200px;
+  color: var(--blush);
+  line-height: 1;
+  font-style: italic;
+}
+
+.testimonial-grid {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  position: relative;
+  z-index: 2;
+}
+
+.testimonial {
+  background: var(--soft);
+  padding: 40px 35px;
+  border-top: 3px solid var(--gold);
+  position: relative;
+  transition: transform 0.4s ease;
+}
+
+.testimonial:hover { transform: translateY(-8px); }
+
+.testimonial-stars {
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.testimonial-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-style: italic;
+  color: var(--plum);
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-top: 1px solid rgba(176, 141, 87, 0.2);
+  padding-top: 20px;
+}
+
+.author-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose), var(--mauve));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cream);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+}
+
+.author-info .name {
+  font-weight: 500;
+  color: var(--plum);
+  font-size: 15px;
+}
+
+.author-info .occasion {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 3px;
+}
+
+/* ============ CONTACT ============ */
+.contact {
+  background: linear-gradient(135deg, var(--mauve) 0%, var(--plum) 100%);
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 123, 138, 0.2), transparent 70%);
+}
+
+.contact .section-title { color: var(--cream); }
+.contact .section-eyebrow { color: var(--gold-light); }
+
+.contact-grid {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.contact-info h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 1.1;
+  margin-bottom: 30px;
+  font-weight: 400;
+}
+
+.contact-info h2 em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.contact-info > p {
+  color: rgba(250, 243, 236, 0.8);
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+
+.contact-list {
+  list-style: none;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(250, 243, 236, 0.1);
+}
+
+.contact-icon {
+  width: 45px;
+  height: 45px;
+  border: 1px solid var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: 'Italiana', serif;
+  color: var(--gold-light);
+  font-size: 18px;
+}
+
+.contact-detail .label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 5px;
+}
+
+.contact-detail .value {
+  font-size: 16px;
+  color: var(--cream);
+  line-height: 1.5;
+}
+
+.contact-detail a {
+  color: var(--cream);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.contact-detail a:hover { color: var(--gold-light); }
+
+.contact-form {
+  background: rgba(250, 243, 236, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(250, 243, 236, 0.1);
+  padding: 50px 40px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(250, 243, 236, 0.3);
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 15px;
+  transition: border-color 0.3s;
+}
+
+.form-group select option {
+  background: var(--plum);
+  color: var(--cream);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-bottom-color: var(--gold-light);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-submit {
+  width: 100%;
+  padding: 18px;
+  background: var(--gold);
+  color: var(--plum);
+  border: none;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 10px;
+}
+
+.form-submit:hover {
+  background: var(--gold-light);
+  letter-spacing: 5px;
+}
+
+/* ============ FOOTER ============ */
+footer {
+  background: var(--plum);
+  color: var(--cream);
+  padding: 60px 5% 30px;
+  border-top: 1px solid rgba(176, 141, 87, 0.2);
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 50px;
+  margin-bottom: 50px;
+}
+
+.footer-brand .logo {
+  color: var(--cream);
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.footer-brand p {
+  color: rgba(250, 243, 236, 0.6);
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 320px;
+}
+
+.footer-col h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  color: var(--gold-light);
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.footer-col ul { list-style: none; }
+
+.footer-col li {
+  margin-bottom: 10px;
+}
+
+.footer-col a {
+  color: rgba(250, 243, 236, 0.7);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.footer-col a:hover { color: var(--gold-light); }
+
+.social-links {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.social-links a {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(250, 243, 236, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.3s;
+  font-family: 'Italiana', serif;
+}
+
+.social-links a:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--plum);
+}
+
+.footer-bottom {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-top: 30px;
+  border-top: 1px solid rgba(250, 243, 236, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: rgba(250, 243, 236, 0.5);
+}
+
+.footer-bottom .heart { color: var(--rose); }
+
+/* ============ FLOATING WHATSAPP ============ */
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+  z-index: 999;
+  transition: transform 0.3s;
+  font-size: 28px;
+}
+
+.whatsapp-float:hover { transform: scale(1.1) rotate(-10deg); }
+
+.whatsapp-float::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #25D366;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 968px) {
+  .nav-links {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: var(--cream);
+    flex-direction: column;
+    padding: 30px;
+    gap: 20px;
+    transform: translateY(-150%);
+    transition: transform 0.4s ease;
+    box-shadow: 0 20px 40px rgba(61, 31, 46, 0.1);
+  }
+
+  .nav-links.open { transform: translateY(0); }
+  .menu-toggle { display: block; }
+
+  .hero-grid,
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .hero-visual {
+    height: 450px;
+  }
+
+  .services-grid,
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 220px 220px 220px;
+  }
+
+  .gallery-item-1 {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  section { padding: 80px 5%; }
+}
+
+@media (max-width: 568px) {
+  .hero-buttons { flex-direction: column; }
+  .btn { width: 100%; justify-content: center; }
+  .footer-content { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item-1 { grid-column: span 1; }
+  .about-monogram { font-size: 120px; }
+  .hero-card-1 .glyph { font-size: 120px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAVIGATION ============ -->
+<nav id="navbar">
+  <div class="nav-container">
+    <a href="#home" class="logo">
+      KAVYA
+      <span>Beauty Hub</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact" class="cta-nav">Book Now</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Malkapur, Dist. Buldhana</div>
+      <h1>
+        Where <em>beauty</em><br>
+        meets artistry
+        <span class="accent">— Kavya Beauty Hub —</span>
+      </h1>
+      <p class="hero-tagline">
+        Professional bridal & party makeup by Poonam Narkhede. Celebrating every woman's unique beauty with timeless elegance and modern artistry.
+      </p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">
+          <span>Book Appointment</span>
+        </a>
+        <a href="#services" class="btn btn-secondary">
+          Explore Services →
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card hero-card-1">
+        <div class="glyph">K</div>
+      </div>
+      <div class="hero-card hero-card-2">
+        <div class="quote">"Makeup is an art, beauty is a feeling."</div>
+        <div class="quote-attr">— Poonam Narkhede</div>
+      </div>
+      <div class="hero-stats">
+        <div class="number">500+</div>
+        <div class="label">Happy Brides</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-image">
+      <div class="about-image-main">
+        <div class="about-monogram">P</div>
+      </div>
+      <div class="about-image-accent">
+        <div class="num">5+</div>
+        <div class="text">Years of<br>Experience</div>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-eyebrow">— About the Artist</div>
+      <h2>Meet <em>Poonam Narkhede,</em> your beauty companion</h2>
+      <p>
+        With years of dedicated experience in the art of makeup, Poonam has established Kavya Beauty Hub as a sanctuary of style and sophistication in Malkapur. Every brush stroke, every shade, every detail is curated to bring out your most radiant self.
+      </p>
+      <p>
+        Specializing in traditional bridal looks, contemporary party makeup, and personalized beauty solutions, Kavya Beauty Hub blends timeless techniques with the latest trends to create looks that are uniquely yours.
+      </p>
+      <p>
+        From your wedding day to that special celebration — we believe beauty isn't just about how you look, it's about how you feel.
+      </p>
+      <div class="signature">Poonam Narkhede</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div class="section-eyebrow">— Our Specialties</div>
+    <h2 class="section-title">Curated services for <em>every occasion</em></h2>
+    <p class="section-subtitle">From bridal grandeur to everyday elegance — discover the perfect look for your moment.</p>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-number">— 01</div>
+      <div class="service-icon">B</div>
+      <h3>Bridal Makeup</h3>
+      <p>The most important day deserves the most exquisite look. A complete bridal experience including trials, traditional and modern styling.</p>
+      <ul class="service-features">
+        <li>Pre-bridal consultation & trial</li>
+        <li>HD airbrush makeup</li>
+        <li>Hair styling & draping</li>
+        <li>Touch-up kit included</li>
+      </ul>
+      <div class="service-price">
+        <span class="label">Starting from</span>
+        <span class="price">₹8,000</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">— 02</div>
+      <div class="service-icon">P</div>
+      <h3>Party Makeup</h3>
+      <p>Step into any celebration with confidence. Glamorous looks tailored for engagements, receptions, and special evenings.</p>
+      <ul class="service-features">
+        <li>Event-specific styling</li>
+        <li>Premium products</li>
+        <li>Hair styling included</li>
+        <li>Long-lasting finish</li>
+      </ul>
+      <div class="service-price">
+        <span class="label">Starting from</span>
+        <span class="price">₹2,500</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">— 03</div>
+      <div class="service-icon">E</div>
+      <h3>Engagement Look</h3>
+      <p>Subtle yet stunning. A romantic and refined makeup style designed to make your engagement day timelessly beautiful.</p>
+      <ul class="service-features">
+        <li>Soft glam styling</li>
+        <li>Custom color palette</li>
+        <li>Hair styling</li>
+        <li>Saree/dress draping</li>
+      </ul>
+      <div class="service-price">
+        <span class="label">Starting from</span>
+        <span class="price">₹4,500</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">— 04</div>
+      <div class="service-icon">H</div>
+      <h3>Hair Styling</h3>
+      <p>From classic buns to modern braids — hair artistry that complements your face, outfit, and the occasion.</p>
+      <ul class="service-features">
+        <li>Bridal hairstyles</li>
+        <li>Party hair looks</li>
+        <li>Hair extensions</li>
+        <li>Floral & accessory styling</li>
+      </ul>
+      <div class="service-price">
+        <span class="label">Starting from</span>
+        <span class="price">₹1,500</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">— 05</div>
+      <div class="service-icon">F</div>
+      <h3>Facial & Skincare</h3>
+      <p>Luxurious facial treatments that nourish, brighten, and rejuvenate. Pre-bridal packages designed for glowing skin.</p>
+      <ul class="service-features">
+        <li>Gold & diamond facials</li>
+        <li>Skin polishing</li>
+        <li>Pre-bridal packages</li>
+        <li>Customized skincare</li>
+      </ul>
+      <div class="service-price">
+        <span class="label">Starting from</span>
+        <span class="price">₹800</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">— 06</div>
+      <div class="service-icon">M</div>
+      <h3>Mehndi & Nails</h3>
+      <p>Intricate mehndi designs and elegant nail artistry to complete your look from head to toe with timeless craft.</p>
+      <ul class="service-features">
+        <li>Bridal mehndi</li>
+        <li>Arabic & Indian designs</li>
+        <li>Nail extensions</li>
+        <li>Custom nail art</li>
+      </ul>
+      <div class="service-price">
+        <span class="label">Starting from</span>
+        <span class="price">₹500</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery" id="gallery">
+  <div class="section-header">
+    <div class="section-eyebrow">— Our Portfolio</div>
+    <h2 class="section-title">A glimpse into our <em>beautiful work</em></h2>
+    <p class="section-subtitle">Each look, a story. Each face, a canvas of confidence.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item gallery-item-1">
+      <div class="gallery-item-content">
+        <div class="glyph">✦</div>
+        <div class="gallery-label">Bridal Story</div>
+      </div>
+    </div>
+    <div class="gallery-item gallery-item-2">
+      <div class="gallery-item-content">
+        <div class="glyph">B</div>
+        <div class="gallery-label">Bride</div>
+      </div>
+    </div>
+    <div class="gallery-item gallery-item-3">
+      <div class="gallery-item-content">
+        <div class="glyph">P</div>
+        <div class="gallery-label">Party</div>
+      </div>
+    </div>
+    <div class="gallery-item gallery-item-4">
+      <div class="gallery-item-content">
+        <div class="glyph">E</div>
+        <div class="gallery-label">Engagement</div>
+      </div>
+    </div>
+    <div class="gallery-item gallery-item-5">
+      <div class="gallery-item-content">
+        <div class="glyph">H</div>
+        <div class="gallery-label">Hair Styling</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials" id="testimonials">
+  <div class="section-header">
+    <div class="section-eyebrow">— Happy Clients</div>
+    <h2 class="section-title">Words from our <em>beautiful brides</em></h2>
+  </div>
+  <div class="testimonial-grid">
+
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Poonam Tai made me feel like a queen on my wedding day. The makeup stayed flawless from morning till the end of the night. Truly a magical experience!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">S</div>
+        <div class="author-info">
+          <div class="name">Sneha Patil</div>
+          <div class="occasion">Bride • 2024</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"The best makeup artist in Malkapur! Such attention to detail and so professional. My engagement photos turned out absolutely stunning. Highly recommended."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">P</div>
+        <div class="author-info">
+          <div class="name">Priya Deshmukh</div>
+          <div class="occasion">Engagement • 2024</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Kavya Beauty Hub is my go-to for every special occasion. Poonam ji understands exactly what suits you and brings out your natural beauty so beautifully."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">A</div>
+        <div class="author-info">
+          <div class="name">Anjali Wankhede</div>
+          <div class="occasion">Regular Client</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="section-eyebrow">— Get In Touch</div>
+      <h2>Ready to look <em>radiant?</em></h2>
+      <p>Book your appointment today. Whether it's your wedding, an engagement, or a special evening — let's create a look that's unforgettable.</p>
+
+      <ul class="contact-list">
+        <li>
+          <div class="contact-icon">L</div>
+          <div class="contact-detail">
+            <div class="label">Studio Location</div>
+            <div class="value">Malkapur, Dist. Buldhana<br>Maharashtra, India</div>
+          </div>
+        </li>
+        <li>
+          <div class="contact-icon">P</div>
+          <div class="contact-detail">
+            <div class="label">Phone & WhatsApp</div>
+            <div class="value"><a href="tel:+919999999999">+91 99999 99999</a></div>
+          </div>
+        </li>
+        <li>
+          <div class="contact-icon">E</div>
+          <div class="contact-detail">
+            <div class="label">Email Us</div>
+            <div class="value"><a href="mailto:kavyabeautyhub@gmail.com">kavyabeautyhub@gmail.com</a></div>
+          </div>
+        </li>
+        <li>
+          <div class="contact-icon">H</div>
+          <div class="contact-detail">
+            <div class="label">Working Hours</div>
+            <div class="value">Mon — Sat: 10:00 AM — 8:00 PM<br>Sunday: By Appointment</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="+91">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="service">Service</label>
+          <select id="service" name="service">
+            <option>Bridal Makeup</option>
+            <option>Party Makeup</option>
+            <option>Engagement Look</option>
+            <option>Hair Styling</option>
+            <option>Facial & Skincare</option>
+            <option>Mehndi & Nails</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="date">Preferred Date</label>
+          <input type="date" id="date" name="date">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Tell Us About Your Event</label>
+        <textarea id="message" name="message" rows="3" placeholder="Wedding details, venue, special requirements..."></textarea>
+      </div>
+
+      <button class="form-submit" id="submitBtn" type="button">Send Booking Request</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <a href="#home" class="logo">
+        KAVYA
+        <span>Beauty Hub</span>
+      </a>
+      <p>Bringing timeless beauty and modern artistry to every face we touch. Your beauty story begins here in Malkapur.</p>
+      <div class="social-links">
+        <a href="#" aria-label="Instagram">Ig</a>
+        <a href="#" aria-label="Facebook">Fb</a>
+        <a href="#" aria-label="WhatsApp">Wa</a>
+        <a href="#" aria-label="YouTube">Yt</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Bridal Makeup</a></li>
+        <li><a href="#services">Party Makeup</a></li>
+        <li><a href="#services">Hair Styling</a></li>
+        <li><a href="#services">Facial Care</a></li>
+        <li><a href="#services">Mehndi & Nails</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Visit Us</h4>
+      <ul>
+        <li>Malkapur</li>
+        <li>Dist. Buldhana</li>
+        <li>Maharashtra, India</li>
+        <li><a href="tel:+919999999999">+91 99999 99999</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>© 2026 Kavya Beauty Hub. All rights reserved.</div>
+    <div>Crafted with <span class="heart">♥</span> for every beautiful soul</div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING WHATSAPP ============ -->
+<a href="https://wa.me/919999999999?text=Hi%20Kavya%20Beauty%20Hub,%20I%20would%20like%20to%20book%20an%20appointment" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+  ✆
+</a>
+
+<script>
+// Navbar scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+// Mobile menu toggle
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  menuToggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+});
+
+// Close mobile menu on link click
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.textContent = '☰';
+  });
+});
+
+// Form submission - opens WhatsApp with details
+document.getElementById('submitBtn').addEventListener('click', function() {
+  const name = document.getElementById('name').value || 'Guest';
+  const phone = document.getElementById('phone').value || 'N/A';
+  const service = document.getElementById('service').value;
+  const date = document.getElementById('date').value || 'TBD';
+  const message = document.getElementById('message').value || 'No additional details';
+
+  const whatsappMsg = `Hello Kavya Beauty Hub! 🌸%0A%0A*Booking Request*%0AName: ${name}%0APhone: ${phone}%0AService: ${service}%0APreferred Date: ${date}%0A%0ADetails: ${message}`;
+
+  window.open(`https://wa.me/919067065387?text=${whatsappMsg}`, '_blank');
+});
+
+// Smooth fade-in animations on scroll
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.service-card, .testimonial, .gallery-item, .about-content, .about-image').forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(40px)';
+  el.style.transition = `opacity 0.8s ease ${i * 0.1}s, transform 0.8s ease ${i * 0.1}s`;
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
